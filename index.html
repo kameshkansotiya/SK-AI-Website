@@ -702,7 +702,7 @@
               SK AI License Key Store
             </h2>
             <p class="text-sm sm:text-base text-slate-100/80 mt-1.5 max-w-2xl" data-i18n="store_sub">
-              Apna plan chunein, India (UPI QR / App) ya Other Country (Binance Pay / PayPal) se payment karein aur turant apni personal 1-Device <b>SK-XXXXXXXXXXXX</b> Key paayein.
+              Apna plan chunein, India (UPI QR / App) ya Other Country (PayPal) se payment karein aur turant apni personal 1-Device <b>SK-XXXXXXXXXXXX</b> Key paayein.
             </p>
           </div>
           <span id="storeRateBadge" class="hidden self-start md:self-auto rounded-full border border-cyan-400/35 bg-cyan-500/15 px-3.5 py-1.5 text-xs font-bold text-cyan-200">
@@ -788,19 +788,20 @@
                   3. Payment Method Chunein (Apni Country ke hisaab se)
                 </div>
                 <div class="grid grid-cols-2 gap-2.5">
+                  <!-- Hidden for Cashfree KYC compliance; remove 'hidden' class to re-enable Binance Pay -->
                   <button type="button" id="storeSubBinance" onclick="setGlobalPayMethod('binance')"
-                          class="rounded-xl border border-amber-400 bg-amber-500/20 px-3 py-2.5 text-xs sm:text-sm font-extrabold text-amber-300 transition">
+                          class="hidden rounded-xl border border-cyan-400/30 bg-slate-900/60 px-3 py-2.5 text-xs sm:text-sm font-extrabold text-slate-200 transition">
                     🟡 Binance Pay (USDT)
                   </button>
                   <button type="button" id="storeSubPaypal" onclick="setGlobalPayMethod('paypal')"
-                          class="rounded-xl border border-cyan-400/30 bg-slate-900/60 px-3 py-2.5 text-xs sm:text-sm font-extrabold text-slate-200 transition">
-                    💙 PayPal (Cards / USD)
+                          class="col-span-2 rounded-xl border border-blue-400 bg-blue-500/20 px-3 py-2.5 text-xs sm:text-sm font-extrabold text-blue-200 transition">
+                    💙 PayPal (Global Cards / USD)
                   </button>
                 </div>
               </div>
 
-              <!-- Binance Pay Panel -->
-              <div id="storeBinancePanel" class="rounded-2xl border border-amber-400/40 bg-amber-500/10 p-4 text-center">
+              <!-- Binance Pay Panel (Hidden for Cashfree KYC compliance; remove hidden to re-enable) -->
+              <div id="storeBinancePanel" class="hidden rounded-2xl border border-amber-400/40 bg-amber-500/10 p-4 text-center">
                 <div id="storeBinanceCaption" class="text-sm font-extrabold text-amber-300">Pay via Binance Pay (USDT)</div>
                 <p class="text-xs text-slate-100/75 mt-1">Bangladesh, Pakistan, Nepal &amp; Worldwide — QR scan karein ya Open Binance button tap karein.</p>
                 <div class="mx-auto my-3 max-w-[220px] rounded-2xl bg-white p-2.5 shadow-xl">
@@ -819,7 +820,7 @@
               </div>
 
               <!-- PayPal Panel -->
-              <div id="storePaypalPanel" class="hidden rounded-2xl border border-blue-400/40 bg-blue-500/10 p-4 text-center">
+              <div id="storePaypalPanel" class="rounded-2xl border border-blue-400/40 bg-blue-500/10 p-4 text-center">
                 <div id="storePaypalCaption" class="text-sm font-extrabold text-blue-200">Pay via PayPal (USD)</div>
                 <p class="text-xs text-slate-100/75 mt-1">USA, UK, Europe &amp; Global Cards — QR scan karein ya seedha PayPal open karke exact USD pay karein.</p>
                 <div class="mx-auto my-3 max-w-[220px] rounded-2xl bg-white p-2.5 shadow-xl">
@@ -833,9 +834,9 @@
 
               <div>
                 <label id="storeIntlTxnLabel" for="storeIntlTxnInput" class="block text-xs font-extrabold uppercase tracking-wider text-slate-200/80 mb-1.5">
-                  4. Payment ke baad Binance Order ID / Txn ID daalein:
+                  4. Payment ke baad PayPal Transaction ID / Email daalein:
                 </label>
-                <input id="storeIntlTxnInput" type="text" maxlength="60" placeholder="e.g. Binance Order ID / PayPal Txn ID"
+                <input id="storeIntlTxnInput" type="text" maxlength="60" placeholder="e.g. PayPal Txn ID ya PayPal Email"
                        class="w-full rounded-xl border border-cyan-400/35 bg-black/45 px-4 py-3 text-sm sm:text-base text-white placeholder-slate-300/40 outline-none focus:border-emerald-400" />
               </div>
 
@@ -1105,17 +1106,39 @@
     </section>
   </main>
 
-  <!-- Footer -->
+  <!-- Footer (Cashfree KYC Mandatory Policy & Contact Links) -->
   <footer class="border-t border-cyan-500/20 bg-[#05020b] py-8">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-200/75">
-      <div class="flex items-center gap-2">
-        <span class="font-display font-extrabold text-white">SK AI Assistant</span>
-        <span>•</span>
-        <span>Built by Kamesh Kansotiya</span>
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 space-y-4 text-sm text-slate-200/75">
+      <div class="flex flex-wrap items-center justify-center sm:justify-between gap-3 pb-3 border-b border-cyan-500/15">
+        <div class="flex items-center gap-2">
+          <span class="font-display font-extrabold text-white">SK AI Assistant</span>
+          <span>•</span>
+          <span>Built by Kamesh Kansotiya</span>
+        </div>
+        <nav aria-label="Legal and Support Links" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs sm:text-sm font-semibold">
+          <a href="#privacy-policy" onclick="event.preventDefault(); openPolicyModal('privacy')" class="text-cyan-300 hover:text-white transition">Privacy Policy</a>
+          <a href="#terms-conditions" onclick="event.preventDefault(); openPolicyModal('terms')" class="text-cyan-300 hover:text-white transition">Terms &amp; Conditions</a>
+          <a href="#refund-policy" onclick="event.preventDefault(); openPolicyModal('refund')" class="text-cyan-300 hover:text-white transition">Refund &amp; Cancellation</a>
+          <a href="#contact-us" onclick="event.preventDefault(); openPolicyModal('contact')" class="text-cyan-300 hover:text-white transition">Contact Us</a>
+        </nav>
       </div>
-      <div>© 2026 KAMESH KANSOTIYA. All rights reserved.</div>
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+        <div>Support: <a href="mailto:kameshkansotiya@gmail.com" class="text-cyan-300 hover:underline">kameshkansotiya@gmail.com</a> • +91 87180 25139 • Par, Gwalior, Madhya Pradesh, India</div>
+        <div>© 2027 KAMESH KANSOTIYA. All rights reserved.</div>
+      </div>
     </div>
   </footer>
+
+  <!-- Legal & Contact Policy Modal (Cashfree KYC Compliant) -->
+  <div id="skPolicyModal" class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4 backdrop-blur-md" onclick="if(event.target===this) closePolicyModal()">
+    <div class="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-3xl border border-cyan-400/40 bg-[#070f21] p-6 sm:p-7 text-slate-100 shadow-2xl">
+      <div class="flex items-center justify-between gap-3 pb-3 border-b border-cyan-500/25">
+        <h3 id="skPolicyTitle" class="font-display text-xl sm:text-2xl font-extrabold text-white">Policy</h3>
+        <button type="button" onclick="closePolicyModal()" aria-label="Close modal" class="rounded-xl border border-cyan-400/30 bg-slate-900/80 px-3 py-1.5 text-sm font-bold text-slate-200 hover:text-white">✕</button>
+      </div>
+      <div id="skPolicyBody" class="mt-4 space-y-3 text-sm text-slate-200/90 leading-relaxed"></div>
+    </div>
+  </div>
 
   <!-- Floating WhatsApp Help Button & Quick Popover -->
   <div class="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
@@ -1694,7 +1717,7 @@
 
     const storeState = {
       region: 'IN',
-      globalMethod: 'binance',
+      globalMethod: 'paypal',
       selectedDays: 30,
       usdRate: 85.5,
       rawPricing: Object.assign({}, STORE_FALLBACK),
@@ -2276,6 +2299,94 @@
         });
       }
     })();
+
+    // === LEGAL & CONTACT POLICY MODAL (CASHFREE KYC) ===
+    const SK_POLICIES = {
+      privacy: {
+        hash: '#privacy-policy',
+        title: 'Privacy Policy',
+        html: `
+          <p><strong>Effective Date:</strong> January 2027 • <strong>Developer:</strong> Kamesh Kansotiya (SK AI Assistant)</p>
+          <p>We respect your privacy. When you purchase a license key for <strong>SK AI Assistant</strong>, we collect only the minimum information required to process your payment and activate your 1-device license: your display name, contact details, payment/order reference, and anonymized device identifier used for license binding.</p>
+          <p><strong>Payment Security:</strong> All online payments are processed via authorized payment providers. We do not store your UPI PIN, debit/credit card numbers, CVV, or net-banking credentials on our servers.</p>
+          <p><strong>Data Use:</strong> Your information is used strictly to generate and verify your license key, prevent unauthorized key sharing, and provide customer support. We never sell or rent user data to third parties.</p>
+          <p>For data deletion or privacy requests, email <a href="mailto:kameshkansotiya@gmail.com" class="text-cyan-300 underline">kameshkansotiya@gmail.com</a>.</p>
+        `
+      },
+      terms: {
+        hash: '#terms-conditions',
+        title: 'Terms & Conditions',
+        html: `
+          <p>By purchasing or using a license key for <strong>SK AI Assistant</strong> (Android package <code>com.sk.assistant</code>), you agree to these terms:</p>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>Digital Software License:</strong> Each license key (<code>SK-XXXXXXXXXXXX</code>) grants a personal, non-transferable license for <strong>1 Android device only</strong> for the selected validity period (7, 15, 30, 90, 180, 365 days, or Lifetime).</li>
+            <li><strong>Digital Delivery (No Physical Shipping):</strong> SK AI Assistant is a digital software product. License keys are delivered electronically on this website immediately after payment verification.</li>
+            <li><strong>Fair Use:</strong> Sharing, reselling, reverse-engineering, or attempting to bypass device limits may result in automatic license suspension without refund.</li>
+            <li><strong>Pricing:</strong> Prices are displayed in INR (and USD for international users) and may be updated from time to time.</li>
+          </ul>
+        `
+      },
+      refund: {
+        hash: '#refund-policy',
+        title: 'Refund, Cancellation & Delivery Policy',
+        html: `
+          <p><strong>Digital Delivery:</strong> SK AI Assistant license keys are digital goods delivered electronically on this website immediately after payment confirmation. No physical shipping is involved.</p>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>Cancellation:</strong> Because license keys are generated immediately upon payment confirmation, orders cannot be cancelled once a key has been issued and activated on a device.</li>
+            <li><strong>Eligible Refunds:</strong> You are eligible for a full refund or instant key reissue within <strong>7 days</strong> of payment if: (a) you were charged twice for the same order, (b) payment was debited but no license key was delivered, or (c) the key fails to activate due to a verified server-side error.</li>
+            <li><strong>Refund Processing Time:</strong> Approved refunds are credited back to your original payment method within <strong>5–7 business days</strong>.</li>
+          </ul>
+          <p>To request support or a refund, contact us with your Order ID at <a href="mailto:kameshkansotiya@gmail.com" class="text-cyan-300 underline">kameshkansotiya@gmail.com</a> or WhatsApp <strong>+91 87180 25139</strong>.</p>
+        `
+      },
+      contact: {
+        hash: '#contact-us',
+        title: 'Contact Us',
+        html: `
+          <p>Have a question about your SK AI Assistant license key, payment, or app setup? Reach out directly:</p>
+          <div class="rounded-2xl border border-cyan-400/25 bg-black/40 p-4 space-y-2">
+            <div><strong>Business / Developer Name:</strong> Kamesh Kansotiya (SK AI Assistant)</div>
+            <div><strong>Email:</strong> <a href="mailto:kameshkansotiya@gmail.com" class="text-cyan-300 underline">kameshkansotiya@gmail.com</a></div>
+            <div><strong>Phone / WhatsApp:</strong> <a href="https://wa.me/918718025139" target="_blank" rel="noopener noreferrer" class="text-emerald-300 underline">+91 87180 25139</a></div>
+            <div><strong>Operating Address:</strong> Par, Gwalior, Madhya Pradesh, India</div>
+            <div><strong>Support Hours:</strong> 10:00 AM – 9:00 PM IST (All Days)</div>
+          </div>
+        `
+      }
+    };
+
+    function openPolicyModal(key, pushHash = true) {
+      const p = SK_POLICIES[key];
+      if (!p) return;
+      document.getElementById('skPolicyTitle').textContent = p.title;
+      document.getElementById('skPolicyBody').innerHTML = p.html;
+      document.getElementById('skPolicyModal')?.classList.remove('hidden');
+      if (pushHash && window.history && window.history.replaceState) {
+        window.history.replaceState(null, '', p.hash);
+      }
+    }
+
+    function closePolicyModal() {
+      document.getElementById('skPolicyModal')?.classList.add('hidden');
+      if (window.location.hash && Object.values(SK_POLICIES).some((p) => p.hash === window.location.hash)) {
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+      }
+    }
+
+    function checkPolicyHash() {
+      const h = (window.location.hash || '').toLowerCase();
+      for (const [k, v] of Object.entries(SK_POLICIES)) {
+        if (v.hash === h) { openPolicyModal(k, false); return; }
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closePolicyModal();
+    });
+    window.addEventListener('hashchange', checkPolicyHash);
+    checkPolicyHash();
 
     // Init
     applyLanguage();
