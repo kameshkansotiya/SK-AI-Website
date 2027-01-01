@@ -414,6 +414,8 @@
       color: transparent;
     }
   </style>
+  <!-- Cashfree Payments JS SDK v3 -->
+  <script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
 </head>
 <body class="antialiased selection:bg-sky-500/30 selection:text-cyan-200">
   <!-- Animated Ambient Background Orbs -->
@@ -702,7 +704,7 @@
               SK AI License Key Store
             </h2>
             <p class="text-sm sm:text-base text-slate-100/80 mt-1.5 max-w-2xl" data-i18n="store_sub">
-              Apna plan chunein, India (UPI QR / App) ya Other Country (PayPal) se payment karein aur turant apni personal 1-Device <b>SK-XXXXXXXXXXXX</b> Key paayein.
+              Apna plan chunein, India (Cashfree Instant UPI / Cards) ya Other Country (PayPal) se payment karein aur turant apni personal 1-Device <b>SK-XXXXXXXXXXXX</b> Key paayein.
             </p>
           </div>
           <span id="storeRateBadge" class="hidden self-start md:self-auto rounded-full border border-cyan-400/35 bg-cyan-500/15 px-3.5 py-1.5 text-xs font-bold text-cyan-200">
@@ -742,43 +744,38 @@
                      class="w-full rounded-xl border border-cyan-400/35 bg-black/45 px-4 py-3 text-sm sm:text-base text-white placeholder-slate-300/40 outline-none focus:border-cyan-400" />
             </div>
 
-            <!-- INDIA UPI (QR + DIRECT UPI LINK + COPY UPI ID) -->
+            <!-- INDIA INSTANT PAYMENT (CASHFREE CHECKOUT: UPI / CARDS / NETBANKING) -->
             <div id="storeIndiaBox" class="space-y-3.5">
-              <div class="rounded-2xl border border-cyan-400/30 bg-cyan-500/10 p-4 text-center">
-                <div id="storeUpiCaption" class="text-sm sm:text-base font-extrabold text-white">Pay to 8718025139@ptyes</div>
-                <p class="text-xs text-slate-200/80 mt-1">
-                  <strong>100% Working Step:</strong> QR save karein → PhonePe / Paytm / GPay me <strong>Scan QR → Gallery</strong> se ye QR chunein (exact amount auto-fill ho jayega).
-                </p>
-                <div class="mx-auto my-3 max-w-[244px] rounded-2xl bg-white p-3 shadow-xl text-slate-900">
-                  <div class="text-[11px] font-extrabold tracking-wide uppercase text-indigo-700 mb-1.5">UPI Auto-Amount QR</div>
-                  <canvas id="storeUpiQrCanvas" width="320" height="320" class="w-full h-auto rounded-lg block mx-auto"></canvas>
-                  <div id="storeUpiQrAmountLabel" class="mt-2 inline-block rounded-lg bg-emerald-100 text-emerald-900 px-2.5 py-1 text-xs font-extrabold">₹17 • 7 Days Plan</div>
-                  <div class="text-[11px] font-bold text-slate-600 mt-1">8718025139@ptyes</div>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <button type="button" id="storeSaveQrBtn" onclick="downloadUpiQr()"
-                          class="inline-flex items-center justify-center gap-2 rounded-xl btn-buy px-4 py-3 text-sm font-extrabold text-white">
-                    💾 Save QR (Auto ₹17)
-                  </button>
-                  <button type="button" onclick="copyText('8718025139@ptyes', 'UPI ID copied: 8718025139@ptyes — apni UPI app me exact amount pay karein.')"
-                          class="inline-flex items-center justify-center gap-2 rounded-xl border border-cyan-400/40 bg-slate-900/80 px-4 py-3 text-xs sm:text-sm font-bold text-cyan-200 hover:bg-cyan-500/20 transition">
-                    📋 Copy UPI ID
-                  </button>
-                </div>
-              </div>
-
               <div>
-                <label for="storeUtrInput" class="block text-xs font-extrabold uppercase tracking-wider text-slate-200/80 mb-1.5">
-                  3. Payment ke baad 12-Digit UTR / Ref No. daalein:
+                <label for="storeUserPhone" class="block text-xs font-extrabold uppercase tracking-wider text-slate-200/80 mb-2">
+                  3. Mobile Number (10-Digit, Receipt &amp; Verification ke liye)
                 </label>
-                <input id="storeUtrInput" type="text" inputmode="numeric" maxlength="24" placeholder="e.g. 436218945120"
-                       class="w-full rounded-xl border border-cyan-400/35 bg-black/45 px-4 py-3 text-sm sm:text-base text-white placeholder-slate-300/40 outline-none focus:border-emerald-400" />
+                <input id="storeUserPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="Jaise: 9876543210"
+                       class="w-full rounded-xl border border-cyan-400/35 bg-black/45 px-4 py-3 text-sm sm:text-base text-white placeholder-slate-300/40 outline-none focus:border-cyan-400" />
               </div>
 
-              <button type="button" onclick="submitIndiaUtr()"
-                      class="w-full rounded-xl btn-whatsapp px-5 py-3.5 text-sm sm:text-base font-extrabold text-white">
-                ⚡ Verify Payment &amp; Auto-Generate Key
+              <div class="rounded-2xl border border-emerald-400/35 bg-emerald-500/10 p-4 text-center space-y-2.5">
+                <div class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 px-3 py-1 text-[11px] font-extrabold text-emerald-300 uppercase tracking-wider">
+                  ⚡ 100% Automatic • Zero Wait • Instant Key
+                </div>
+                <div id="storeCashfreeAmountBadge" class="text-base sm:text-lg font-extrabold text-white">
+                  ₹99 • 30 Days Plan (1 Device)
+                </div>
+                <p class="text-xs text-slate-200/80 leading-relaxed">
+                  PhonePe, GPay, Paytm UPI, Debit/Credit Card ya NetBanking se pay karein — payment complete hote hi aapki <strong>SK-XXXX</strong> License Key 2 second me screen par aa jayegi. Koi UTR copy karne ki zaroorat nahi!
+                </p>
+              </div>
+
+              <button type="button" id="storeCashfreePayBtn" onclick="startCashfreePayment()"
+                      class="w-full rounded-xl btn-whatsapp px-5 py-3.5 text-sm sm:text-base font-extrabold text-white transition disabled:opacity-60 disabled:cursor-not-allowed">
+                ⚡ Pay ₹99 Instantly &amp; Get Auto-Key
               </button>
+
+              <div class="flex items-center justify-center gap-2 text-[11px] text-slate-300/75">
+                <span>🔒 Secured by Cashfree Payments</span>
+                <span>•</span>
+                <span>Instant Digital Delivery</span>
+              </div>
             </div>
 
             <!-- GLOBAL / OTHER COUNTRIES (BINANCE PAY + PAYPAL + WHATSAPP) -->
@@ -1106,7 +1103,7 @@
     </section>
   </main>
 
-  <!-- Footer (Cashfree KYC Mandatory Policy & Contact Links) -->
+  <!-- Footer (Includes Mandatory Policy Links for Payment Gateway KYC) -->
   <footer class="border-t border-cyan-500/20 bg-[#05020b] py-8">
     <div class="mx-auto max-w-6xl px-4 sm:px-6 space-y-4 text-sm text-slate-200/75">
       <div class="flex flex-wrap items-center justify-center sm:justify-between gap-3 pb-3 border-b border-cyan-500/15">
@@ -1116,15 +1113,15 @@
           <span>Built by Kamesh Kansotiya</span>
         </div>
         <nav aria-label="Legal and Support Links" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs sm:text-sm font-semibold">
-          <a href="#privacy-policy" onclick="event.preventDefault(); openPolicyModal('privacy')" class="text-cyan-300 hover:text-white transition">Privacy Policy</a>
-          <a href="#terms-conditions" onclick="event.preventDefault(); openPolicyModal('terms')" class="text-cyan-300 hover:text-white transition">Terms &amp; Conditions</a>
-          <a href="#refund-policy" onclick="event.preventDefault(); openPolicyModal('refund')" class="text-cyan-300 hover:text-white transition">Refund &amp; Cancellation</a>
-          <a href="#contact-us" onclick="event.preventDefault(); openPolicyModal('contact')" class="text-cyan-300 hover:text-white transition">Contact Us</a>
+          <button type="button" onclick="openPolicyModal('privacy')" class="text-cyan-300 hover:text-white transition">Privacy Policy</button>
+          <button type="button" onclick="openPolicyModal('terms')" class="text-cyan-300 hover:text-white transition">Terms &amp; Conditions</button>
+          <button type="button" onclick="openPolicyModal('refund')" class="text-cyan-300 hover:text-white transition">Refund &amp; Cancellation</button>
+          <button type="button" onclick="openPolicyModal('contact')" class="text-cyan-300 hover:text-white transition">Contact Us</button>
         </nav>
       </div>
       <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
         <div>Support: <a href="mailto:kameshkansotiya@gmail.com" class="text-cyan-300 hover:underline">kameshkansotiya@gmail.com</a> • +91 87180 25139 • Par, Gwalior, Madhya Pradesh, India</div>
-        <div>© 2027 KAMESH KANSOTIYA. All rights reserved.</div>
+        <div>© 2026 KAMESH KANSOTIYA. All rights reserved.</div>
       </div>
     </div>
   </footer>
@@ -1694,6 +1691,9 @@
 
     // === BUILT-IN SK AI LICENSE STORE (Live SKAdmin Pricing + Live INR->USD + UPI QR/Link + Binance/PayPal) ===
     const SKADMIN_PRICING_URL = 'https://sk-ai-assistant-genius-default-rtdb.firebaseio.com/DPMods_Security/App_Status/Pricing.json';
+    // === CASHFREE WORKER CONFIG (Deploy sk-cashfree-pay.js as a separate Worker, then verify URL & mode below) ===
+    const CASHFREE_WORKER_URL = 'https://sk-cashfree-pay.kameshkansotiya20.workers.dev';
+    const CASHFREE_MODE = 'sandbox'; // Change to 'production' after Cashfree KYC approval & live secrets
     const FX_API_URL = 'https://open.er-api.com/v6/latest/USD';
     const STORE_WHATSAPP = '918718025139';
     const STORE_FALLBACK = {
@@ -1985,6 +1985,10 @@
       if (upiCap) upiCap.textContent = `Pay ₹${plan.finalInr} (${pLbl}) • 8718025139@ptyes`;
       if (binCap) binCap.textContent = `Pay $${plan.finalUsd} USDT (${pLbl} • ≈ ₹${plan.finalInr}) • User-e49b2e56`;
       if (ppCap) ppCap.textContent = `Pay $${plan.finalUsd} USD (${pLbl} • ≈ ₹${plan.finalInr}) • Kamesh Kansotiya`;
+      const cfBadge = document.getElementById('storeCashfreeAmountBadge');
+      if (cfBadge) cfBadge.textContent = `₹${plan.finalInr} • ${pLbl} Plan (1 Device)`;
+      const cfBtn = document.getElementById('storeCashfreePayBtn');
+      if (cfBtn && !cfBtn.disabled) cfBtn.textContent = `⚡ Pay ₹${plan.finalInr} Instantly & Get Auto-Key`;
       const saveBtn = document.getElementById('storeSaveQrBtn');
       if (saveBtn) saveBtn.textContent = `💾 Save QR (Auto ₹${plan.finalInr})`;
       renderDynamicUpiQr(upiUrl, plan);
@@ -2153,9 +2157,17 @@
       `;
     }
 
+    let cfVerifyTick = 0;
     async function pollActiveOrder() {
       if (!activeOrderMeta || !activeOrderMeta.orderId) return;
       try {
+        // Fallback: if this is a Cashfree order and webhook hasn't updated Firebase yet, ping Worker /verify-order
+        if (activeOrderMeta.method === 'CASHFREE' && activeOrderMeta.status !== 'APPROVED') {
+          cfVerifyTick++;
+          if (cfVerifyTick === 1 || cfVerifyTick % 2 === 0) {
+            verifyCashfreeOrder(activeOrderMeta.orderId, true);
+          }
+        }
         const r = await fetch(`${PENDING_ORDERS_BASE}/${encodeURIComponent(activeOrderMeta.orderId)}.json?t=${Date.now()}`, { cache: 'no-store' });
         if (!r.ok) return;
         const d = await r.json();
@@ -2242,9 +2254,129 @@
       submitAutoOrder(methodCode, plan.finalUsd, 'USD', txn, name, plan);
     }
 
-    // Resume last active order if page was refreshed within 30 minutes
-    (function resumeSavedOrder() {
+    // === CASHFREE INSTANT CHECKOUT & VERIFICATION ===
+    async function verifyCashfreeOrder(orderId, silent = false) {
+      if (!orderId) return null;
       try {
+        const res = await fetch(`${CASHFREE_WORKER_URL}/verify-order?order_id=${encodeURIComponent(orderId)}`, {
+          method: 'GET',
+          cache: 'no-store'
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok && data.status === 'APPROVED' && data.key) {
+          const merged = {
+            ...(activeOrderMeta || {}),
+            orderId,
+            name: data.name || activeOrderMeta?.name || 'User',
+            days: data.days || activeOrderMeta?.days || 30,
+            amount: data.amount || activeOrderMeta?.amount || 0,
+            currency: data.currency || 'INR',
+            method: 'CASHFREE',
+            status: 'APPROVED',
+            key: data.key,
+            expiry: data.expiry
+          };
+          if (orderPollTimer) { clearInterval(orderPollTimer); orderPollTimer = null; }
+          activeOrderMeta = merged;
+          try { localStorage.setItem('sk_active_order', JSON.stringify(merged)); } catch (_) {}
+          renderOrderCard('APPROVED', merged);
+          setStoreStatus('🎉 Payment verified! Neeche se apni License Key copy karein.');
+          return merged;
+        }
+        if (res.ok && data.ok && data.status === 'REJECTED') {
+          if (orderPollTimer) { clearInterval(orderPollTimer); orderPollTimer = null; }
+          renderOrderCard('REJECTED', { ...(activeOrderMeta || {}), orderId, rejectReason: 'Payment complete nahi hua ya expire ho gaya.' });
+          if (!silent) setStoreStatus('⚠️ Payment complete nahi hua.', true);
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    async function startCashfreePayment() {
+      const name = (document.getElementById('storeUserName')?.value || '').trim();
+      const rawPhone = (document.getElementById('storeUserPhone')?.value || '').replace(/\D/g, '');
+      const phone = rawPhone.length === 12 && rawPhone.startsWith('91') ? rawPhone.slice(2) : rawPhone;
+      if (name.length < 2) return setStoreStatus('⚠️ Pehle apna naam likhein.', true);
+      if (!/^[6-9]\d{9}$/.test(phone)) return setStoreStatus('⚠️ Sahi 10-digit mobile number daalein.', true);
+      if (typeof Cashfree !== 'function') {
+        return setStoreStatus('⚠️ Cashfree SDK load nahi hua. Internet check karke page refresh karein.', true);
+      }
+
+      const plan = getStorePlan();
+      const btn = document.getElementById('storeCashfreePayBtn');
+      const prevBtnText = btn ? btn.textContent : '';
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ Secure Payment Open Ho Raha Hai...'; }
+      setStoreStatus('⏳ Cashfree order create ho raha hai...');
+
+      try {
+        const res = await fetch(`${CASHFREE_WORKER_URL}/create-order`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ days: plan.days, name, phone })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok || !data.payment_session_id) {
+          throw new Error(data.error || 'Payment session create nahi ho paya.');
+        }
+
+        const orderMeta = {
+          orderId: data.order_id,
+          name,
+          days: plan.days,
+          amount: data.amount,
+          currency: 'INR',
+          method: 'CASHFREE',
+          utr: data.order_id,
+          status: 'PENDING',
+          createdAt: Date.now()
+        };
+        activeOrderMeta = orderMeta;
+        try { localStorage.setItem('sk_active_order', JSON.stringify(orderMeta)); } catch (_) {}
+
+        const cfMode = (data.env === 'production' || CASHFREE_MODE === 'production') ? 'production' : 'sandbox';
+        const cashfree = Cashfree({ mode: cfMode });
+        setStoreStatus('💳 Cashfree Checkout me payment complete karein...');
+
+        const result = await cashfree.checkout({
+          paymentSessionId: data.payment_session_id,
+          redirectTarget: '_modal'
+        });
+
+        if (result && result.error) {
+          setStoreStatus(`⚠️ ${result.error.message || 'Payment cancel ya fail ho gaya.'}`, true);
+        } else {
+          setStoreStatus('⏳ Payment verify ho raha hai... 2 second rukiye.');
+          cfVerifyTick = 0;
+          startOrderPolling(orderMeta);
+          await verifyCashfreeOrder(data.order_id, false);
+        }
+      } catch (err) {
+        setStoreStatus(`⚠️ ${err?.message || 'Network error — dobara try karein.'}`, true);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = prevBtnText || `⚡ Pay ₹${plan.finalInr} Instantly & Get Auto-Key`; }
+      }
+    }
+
+    // Handle Cashfree return_url (?order_id=...) or resume last active order within 30 minutes
+    (function resumeOrVerifyCashfreeReturn() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const cfOrderId = params.get('order_id');
+        if (cfOrderId && /^[A-Za-z0-9_-]{8,50}$/.test(cfOrderId)) {
+          let saved = null;
+          try { saved = JSON.parse(localStorage.getItem('sk_active_order') || 'null'); } catch (_) {}
+          const meta = (saved && saved.orderId === cfOrderId)
+            ? saved
+            : { orderId: cfOrderId, name: 'User', days: 30, amount: 0, currency: 'INR', method: 'CASHFREE', utr: cfOrderId, status: 'PENDING', createdAt: Date.now() };
+          cfVerifyTick = 0;
+          startOrderPolling(meta);
+          verifyCashfreeOrder(cfOrderId, false);
+          document.getElementById('buy-key')?.scrollIntoView({ behavior: 'smooth' });
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState({}, document.title, window.location.pathname + '#buy-key');
+          }
+          return;
+        }
         const raw = localStorage.getItem('sk_active_order');
         if (!raw) return;
         const saved = JSON.parse(raw);
@@ -2253,6 +2385,73 @@
         }
       } catch (_) {}
     })();
+
+    // === LEGAL & CONTACT POLICY MODAL (CASHFREE KYC) ===
+    const SK_POLICIES = {
+      privacy: {
+        title: 'Privacy Policy',
+        html: `
+          <p><strong>Effective Date:</strong> January 2026 • <strong>Developer:</strong> Kamesh Kansotiya (SK AI Assistant)</p>
+          <p>We respect your privacy. When you purchase a license key for <strong>SK AI Assistant</strong>, we collect only the minimum information required to process your payment and activate your 1-device license: your display name, mobile number, order reference, and anonymized device identifier used for license binding.</p>
+          <p><strong>Payment Security:</strong> Online payments in India are processed securely via <strong>Cashfree Payments</strong>. We do not store your UPI PIN, card numbers, CVV, or net-banking credentials on our servers.</p>
+          <p><strong>Data Use:</strong> Your information is used strictly to generate and verify your license key, prevent unauthorized key sharing, and provide customer support. We never sell or rent user data to third parties.</p>
+          <p>For data deletion or privacy requests, email <a href="mailto:kameshkansotiya@gmail.com" class="text-cyan-300 underline">kameshkansotiya@gmail.com</a>.</p>
+        `
+      },
+      terms: {
+        title: 'Terms & Conditions',
+        html: `
+          <p>By purchasing or using a license key for <strong>SK AI Assistant</strong> (Android package <code>com.sk.assistant</code>), you agree to these terms:</p>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>Digital Software License:</strong> Each license key (<code>SK-XXXXXXXXXXXX</code>) grants a personal, non-transferable license for <strong>1 Android device only</strong> for the selected validity period (7, 15, 30, 90, 180, 365 days, or Lifetime).</li>
+            <li><strong>Instant Delivery:</strong> License keys are delivered electronically on this website immediately after payment confirmation.</li>
+            <li><strong>Fair Use:</strong> Sharing, reselling, reverse-engineering, or attempting to bypass device limits may result in automatic license suspension without refund.</li>
+            <li><strong>Pricing:</strong> Prices are displayed in INR (and USD for international users) and may be updated from time to time.</li>
+          </ul>
+        `
+      },
+      refund: {
+        title: 'Refund & Cancellation Policy',
+        html: `
+          <p><strong>Digital Goods Delivery:</strong> SK AI Assistant license keys are digital software products generated and delivered instantly upon successful payment.</p>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>Cancellation:</strong> Because license keys are generated immediately upon payment confirmation, orders cannot be cancelled once a key has been issued and activated.</li>
+            <li><strong>Eligible Refunds:</strong> You are eligible for a full refund or instant key reissue within <strong>7 days</strong> of payment if: (a) you were charged twice for the same order, (b) payment was debited but no license key was delivered, or (c) the key fails to activate due to a verified server-side error.</li>
+            <li><strong>Processing Time:</strong> Approved refunds are credited back to your original payment method within <strong>5–7 business days</strong>.</li>
+          </ul>
+          <p>To request support or a refund, contact us with your Order ID at <a href="mailto:kameshkansotiya@gmail.com" class="text-cyan-300 underline">kameshkansotiya@gmail.com</a> or WhatsApp <strong>+91 87180 25139</strong>.</p>
+        `
+      },
+      contact: {
+        title: 'Contact Us',
+        html: `
+          <p>Have a question about your SK AI Assistant license key, payment, or app setup? Reach out directly:</p>
+          <div class="rounded-2xl border border-cyan-400/25 bg-black/40 p-4 space-y-2">
+            <div><strong>Business / Developer Name:</strong> Kamesh Kansotiya (SK AI Assistant)</div>
+            <div><strong>Email:</strong> <a href="mailto:kameshkansotiya@gmail.com" class="text-cyan-300 underline">kameshkansotiya@gmail.com</a></div>
+            <div><strong>Phone / WhatsApp:</strong> <a href="https://wa.me/918718025139" target="_blank" rel="noopener noreferrer" class="text-emerald-300 underline">+91 87180 25139</a></div>
+            <div><strong>Address:</strong> Par, Gwalior, Madhya Pradesh, India</div>
+            <div><strong>Support Hours:</strong> 10:00 AM – 9:00 PM IST (All Days)</div>
+          </div>
+        `
+      }
+    };
+
+    function openPolicyModal(key) {
+      const p = SK_POLICIES[key];
+      if (!p) return;
+      document.getElementById('skPolicyTitle').textContent = p.title;
+      document.getElementById('skPolicyBody').innerHTML = p.html;
+      document.getElementById('skPolicyModal')?.classList.remove('hidden');
+    }
+
+    function closePolicyModal() {
+      document.getElementById('skPolicyModal')?.classList.add('hidden');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closePolicyModal();
+    });
 
     function openGlobalHelpWhatsapp() {
       const name = (document.getElementById('storeUserName')?.value || '').trim() || 'User';
@@ -2299,94 +2498,6 @@
         });
       }
     })();
-
-    // === LEGAL & CONTACT POLICY MODAL (CASHFREE KYC) ===
-    const SK_POLICIES = {
-      privacy: {
-        hash: '#privacy-policy',
-        title: 'Privacy Policy',
-        html: `
-          <p><strong>Effective Date:</strong> January 2027 • <strong>Developer:</strong> Kamesh Kansotiya (SK AI Assistant)</p>
-          <p>We respect your privacy. When you purchase a license key for <strong>SK AI Assistant</strong>, we collect only the minimum information required to process your payment and activate your 1-device license: your display name, contact details, payment/order reference, and anonymized device identifier used for license binding.</p>
-          <p><strong>Payment Security:</strong> All online payments are processed via authorized payment providers. We do not store your UPI PIN, debit/credit card numbers, CVV, or net-banking credentials on our servers.</p>
-          <p><strong>Data Use:</strong> Your information is used strictly to generate and verify your license key, prevent unauthorized key sharing, and provide customer support. We never sell or rent user data to third parties.</p>
-          <p>For data deletion or privacy requests, email <a href="mailto:kameshkansotiya@gmail.com" class="text-cyan-300 underline">kameshkansotiya@gmail.com</a>.</p>
-        `
-      },
-      terms: {
-        hash: '#terms-conditions',
-        title: 'Terms & Conditions',
-        html: `
-          <p>By purchasing or using a license key for <strong>SK AI Assistant</strong> (Android package <code>com.sk.assistant</code>), you agree to these terms:</p>
-          <ul class="list-disc pl-5 space-y-1.5">
-            <li><strong>Digital Software License:</strong> Each license key (<code>SK-XXXXXXXXXXXX</code>) grants a personal, non-transferable license for <strong>1 Android device only</strong> for the selected validity period (7, 15, 30, 90, 180, 365 days, or Lifetime).</li>
-            <li><strong>Digital Delivery (No Physical Shipping):</strong> SK AI Assistant is a digital software product. License keys are delivered electronically on this website immediately after payment verification.</li>
-            <li><strong>Fair Use:</strong> Sharing, reselling, reverse-engineering, or attempting to bypass device limits may result in automatic license suspension without refund.</li>
-            <li><strong>Pricing:</strong> Prices are displayed in INR (and USD for international users) and may be updated from time to time.</li>
-          </ul>
-        `
-      },
-      refund: {
-        hash: '#refund-policy',
-        title: 'Refund, Cancellation & Delivery Policy',
-        html: `
-          <p><strong>Digital Delivery:</strong> SK AI Assistant license keys are digital goods delivered electronically on this website immediately after payment confirmation. No physical shipping is involved.</p>
-          <ul class="list-disc pl-5 space-y-1.5">
-            <li><strong>Cancellation:</strong> Because license keys are generated immediately upon payment confirmation, orders cannot be cancelled once a key has been issued and activated on a device.</li>
-            <li><strong>Eligible Refunds:</strong> You are eligible for a full refund or instant key reissue within <strong>7 days</strong> of payment if: (a) you were charged twice for the same order, (b) payment was debited but no license key was delivered, or (c) the key fails to activate due to a verified server-side error.</li>
-            <li><strong>Refund Processing Time:</strong> Approved refunds are credited back to your original payment method within <strong>5–7 business days</strong>.</li>
-          </ul>
-          <p>To request support or a refund, contact us with your Order ID at <a href="mailto:kameshkansotiya@gmail.com" class="text-cyan-300 underline">kameshkansotiya@gmail.com</a> or WhatsApp <strong>+91 87180 25139</strong>.</p>
-        `
-      },
-      contact: {
-        hash: '#contact-us',
-        title: 'Contact Us',
-        html: `
-          <p>Have a question about your SK AI Assistant license key, payment, or app setup? Reach out directly:</p>
-          <div class="rounded-2xl border border-cyan-400/25 bg-black/40 p-4 space-y-2">
-            <div><strong>Business / Developer Name:</strong> Kamesh Kansotiya (SK AI Assistant)</div>
-            <div><strong>Email:</strong> <a href="mailto:kameshkansotiya@gmail.com" class="text-cyan-300 underline">kameshkansotiya@gmail.com</a></div>
-            <div><strong>Phone / WhatsApp:</strong> <a href="https://wa.me/918718025139" target="_blank" rel="noopener noreferrer" class="text-emerald-300 underline">+91 87180 25139</a></div>
-            <div><strong>Operating Address:</strong> Par, Gwalior, Madhya Pradesh, India</div>
-            <div><strong>Support Hours:</strong> 10:00 AM – 9:00 PM IST (All Days)</div>
-          </div>
-        `
-      }
-    };
-
-    function openPolicyModal(key, pushHash = true) {
-      const p = SK_POLICIES[key];
-      if (!p) return;
-      document.getElementById('skPolicyTitle').textContent = p.title;
-      document.getElementById('skPolicyBody').innerHTML = p.html;
-      document.getElementById('skPolicyModal')?.classList.remove('hidden');
-      if (pushHash && window.history && window.history.replaceState) {
-        window.history.replaceState(null, '', p.hash);
-      }
-    }
-
-    function closePolicyModal() {
-      document.getElementById('skPolicyModal')?.classList.add('hidden');
-      if (window.location.hash && Object.values(SK_POLICIES).some((p) => p.hash === window.location.hash)) {
-        if (window.history && window.history.replaceState) {
-          window.history.replaceState(null, '', window.location.pathname + window.location.search);
-        }
-      }
-    }
-
-    function checkPolicyHash() {
-      const h = (window.location.hash || '').toLowerCase();
-      for (const [k, v] of Object.entries(SK_POLICIES)) {
-        if (v.hash === h) { openPolicyModal(k, false); return; }
-      }
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closePolicyModal();
-    });
-    window.addEventListener('hashchange', checkPolicyHash);
-    checkPolicyHash();
 
     // Init
     applyLanguage();
